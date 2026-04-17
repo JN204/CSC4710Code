@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Game</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <h1>Game Collection Tracker</h1>
+            <a href="/">Dashboard</a>
+            <a href="/games">Browse Games</a>
+            <a href="/my_collection">My Collection</a>
+            <a href="/add_game">Add Game</a>
+            <a href="/analytics">Analytics</a>
+            <a href="/logout">Logout</a>
+        </aside>
+
+        <main class="main">
+            <div class="topbar">
+                <h2>Add Game</h2>
+                <p>Add a title from the database into your tracked collection.</p>
+            </div>
+
+            <div class="panel">
+                <h3>New Entry</h3>
+
+                {% if error %}
+                    <div class="error">{{ error }}</div>
+                {% endif %}
+
+                <form method="POST" action="/add_game">
+                    <label>Game</label>
+                    <select name="gameid" required>
+                        {% for game in games %}
+                            <option value="{{ game.gameid }}">{{ game.title }}</option>
+                        {% endfor %}
+                    </select>
+
+                    <label>Hours Played</label>
+                    <input type="number" step="0.1" name="hoursplayed" required>
+
+                    <label>Achievements Unlocked</label>
+                    <input type="number" name="achievements_unlocked" required>
+
+                    <button type="submit">Add Game</button>
+                </form>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analytics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <h1>Game Collection Tracker</h1>
+            <a href="/">Dashboard</a>
+            <a href="/games">Browse Games</a>
+            <a href="/my_collection">My Collection</a>
+            <a href="/add_game">Add Game</a>
+            <a href="/analytics">Analytics</a>
+            <a href="/logout">Logout</a>
+        </aside>
+
+        <main class="main">
+            <div class="topbar">
+                <h2>Analytics</h2>
+                <p>View personal efficiency, game difficulty, and completion trends.</p>
+            </div>
+
+            <div class="panel">
+                <h3>My Efficiency Scores</h3>
+                {% if user_analytics %}
+                    <table>
+                        <tr>
+                            <th>Game</th>
+                            <th>Hours Played</th>
+                            <th>Achievements Unlocked</th>
+                            <th>Total Achievements</th>
+                            <th>Efficiency Score</th>
+                        </tr>
+                        {% for game in user_analytics %}
+                        <tr>
+                            <td>{{ game.title }}</td>
+                            <td>{{ game.hoursplayed }}</td>
+                            <td>{{ game.achievements_unlocked }}</td>
+                            <td>{{ game.total_achievements }}</td>
+                            <td>{{ game.efficiency_score }}</td>
+                        </tr>
+                        {% endfor %}
+                    </table>
+                {% else %}
+                    <p>No analytics available for your account yet.</p>
+                {% endif %}
+            </div>
+
+            <div class="panel">
+                <h3>Overall Game Analysis Across All Users</h3>
+                {% if game_analytics %}
+                    <table>
+                        <tr>
+                            <th>Game</th>
+                            <th>Average Hours Played</th>
+                            <th>Average Completion %</th>
+                            <th>Average Efficiency Score</th>
+                        </tr>
+                        {% for game in game_analytics %}
+                        <tr>
+                            <td>{{ game.title }}</td>
+                            <td>{{ game.avg_hoursplayed }}</td>
+                            <td>{{ game.avg_completion_percent }}</td>
+                            <td>{{ game.avg_efficiency_score }}</td>
+                        </tr>
+                        {% endfor %}
+                    </table>
+                {% else %}
+                    <p>No overall analytics available.</p>
+                {% endif %}
+            </div>
+
+            <div class="panel">
+                <h3>Average Efficiency Score by Game Across All Users</h3>
+                <canvas id="efficiencyChart"></canvas>
+            </div>
+
+            <div class="panel">
+                <h3>Average Completion Percentage by Game Across All Users</h3>
+                <canvas id="completionChart"></canvas>
+            </div>
+
+            <div class="panel">
+                <h3>Game Difficulty Ranking</h3>
+                <canvas id="difficultyChart"></canvas>
+            </div>
+
+            <div class="panel">
+                <h3>Estimated Completion Time by Game Across All Users</h3>
+                <canvas id="completionTimeChart"></canvas>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const gameTitles = JSON.parse('{{ game_titles | tojson | safe }}');
+        const avgEfficiencyScores = JSON.parse('{{ avg_efficiency_scores | tojson | safe }}');
+        const avgCompletionPercentages = JSON.parse('{{ avg_completion_percentages | tojson | safe }}');
+        const difficultyTitles = JSON.parse('{{ difficulty_titles | tojson | safe }}');
+        const difficultyScores = JSON.parse('{{ difficulty_scores | tojson | safe }}');
+        const completionTimeTitles = JSON.parse('{{ completion_time_titles | tojson | safe }}');
+        const estimatedCompletionTimes = JSON.parse('{{ estimated_completion_times | tojson | safe }}');
+
+        new Chart(document.getElementById("efficiencyChart"), {
+            type: "bar",
+            data: {
+                labels: gameTitles,
+                datasets: [{
+                    label: "Average Efficiency Score",
+                    data: avgEfficiencyScores
+                }]
+            },
+            options: { responsive: true }
+        });
+
+        new Chart(document.getElementById("completionChart"), {
+            type: "bar",
+            data: {
+                labels: gameTitles,
+                datasets: [{
+                    label: "Average Completion Percentage",
+                    data: avgCompletionPercentages
+                }]
+            },
+            options: { responsive: true }
+        });
+
+        new Chart(document.getElementById("difficultyChart"), {
+            type: "bar",
+            data: {
+                labels: difficultyTitles,
+                datasets: [{
+                    label: "Difficulty Score (Lower = Harder)",
+                    data: difficultyScores
+                }]
+            },
+            options: { responsive: true }
+        });
+
+        new Chart(document.getElementById("completionTimeChart"), {
+            type: "bar",
+            data: {
+                labels: completionTimeTitles,
+                datasets: [{
+                    label: "Estimated Completion Time (Avg Hours)",
+                    data: estimatedCompletionTimes
+                }]
+            },
+            options: { responsive: true }
+        });
+    </script>
+</body>
+</html>

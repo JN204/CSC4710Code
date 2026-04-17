@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <h1>Game Collection Tracker</h1>
+            <a href="/">Dashboard</a>
+            <a href="/games">Browse Games</a>
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+        </aside>
+
+        <main class="main">
+            <div class="topbar">
+                <h2>Register</h2>
+                <p>Create an account to begin tracking your games.</p>
+            </div>
+
+            <div class="panel">
+                <h3>New Account</h3>
+                <form method="POST">
+                    <label>Username</label>
+                    <input type="text" name="username" required>
+
+                    <label>Password</label>
+                    <input type="password" name="password" required>
+
+                    <button type="submit">Create Account</button>
+                </form>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

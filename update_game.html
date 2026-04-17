@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Progress</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <h1>Game Collection Tracker</h1>
+            <a href="/">Dashboard</a>
+            <a href="/games">Browse Games</a>
+            <a href="/my_collection">My Collection</a>
+            <a href="/add_game">Add Game</a>
+            <a href="/analytics">Analytics</a>
+            <a href="/logout">Logout</a>
+        </aside>
+
+        <main class="main">
+            <div class="topbar">
+                <h2>Update Progress</h2>
+                <p>Modify your tracked data for this game.</p>
+            </div>
+
+            <div class="panel">
+                <h3>{{ game.title }}</h3>
+
+                {% if error %}
+                    <div class="error">{{ error }}</div>
+                {% endif %}
+
+                <form method="POST">
+                    <label>Hours Played</label>
+                    <input type="number" step="0.1" name="hoursplayed" value="{{ game.hoursplayed }}" required>
+
+                    <label>Achievements Unlocked</label>
+                    <input type="number" name="achievements_unlocked" value="{{ game.achievements_unlocked }}" required>
+
+                    <button type="submit">Save Changes</button>
+                </form>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

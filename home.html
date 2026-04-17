@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Video Game Collection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <h1>Game Collection Tracker</h1>
+            <a href="/">Dashboard</a>
+            <a href="/games">Browse Games</a>
+
+            {% if username %}
+                <a href="/my_collection">My Collection</a>
+                <a href="/add_game">Add Game</a>
+                <a href="/analytics">Analytics</a>
+                <a href="/logout">Logout</a>
+            {% else %}
+                <a href="/login">Login</a>
+                <a href="/register">Register</a>
+            {% endif %}
+        </aside>
+
+        <main class="main">
+            {% if username %}
+                <div class="topbar">
+                    <h2>Dashboard</h2>
+                    <p>Welcome back, {{ username }}. Here is your game tracking overview.</p>
+                </div>
+
+                <div class="panel">
+                    <h3>Overview</h3>
+                    <p>This system lets you manage your game collection, update hours played, store achievement progress, and view advanced analytics based on game completion behavior.</p>
+
+                    <div class="quick-links">
+                        <a href="/my_collection">Open My Collection</a>
+                        <a href="/games">Search Games</a>
+                        <a href="/add_game">Add New Game</a>
+                        <a href="/analytics">Open Analytics</a>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>Project Purpose</h3>
+                    <p class="note">This application is meant to organize game ownership and player progress while also calculating efficiency scores, difficulty comparisons, and estimated completion trends.</p>
+                </div>
+            {% else %}
+                <div class="topbar">
+                    <h2>Welcome</h2>
+                    <p>A web application for tracking personal video game collections and gameplay progress.</p>
+                </div>
+
+                <div class="panel">
+                    <h3>What this site does</h3>
+                    <p>Users can register, log in, add games to their collection, update hours played and achievements unlocked, and view analytics about game efficiency and completion patterns.</p>
+
+                    <div class="quick-links">
+                        <a href="/login">Login</a>
+                        <a href="/register">Register</a>
+                        <a href="/games">Browse Game Database</a>
+                    </div>
+                </div>
+            {% endif %}
+        </main>
+    </div>
+</body>
+</html>

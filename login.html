@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <h1>Game Collection Tracker</h1>
+            <a href="/">Dashboard</a>
+            <a href="/games">Browse Games</a>
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+        </aside>
+
+        <main class="main">
+            <div class="topbar">
+                <h2>Login</h2>
+                <p>Sign in to access your collection and analytics.</p>
+            </div>
+
+            <div class="panel">
+                <h3>User Login</h3>
+
+                {% if error %}
+                    <div class="error">{{ error }}</div>
+                {% endif %}
+
+                <form method="POST">
+                    <label>Username</label>
+                    <input type="text" name="username" required>
+
+                    <label>Password</label>
+                    <input type="password" name="password" required>
+
+                    <button type="submit">Login</button>
+                </form>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

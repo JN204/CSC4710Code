@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Collection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <h1>Game Collection Tracker</h1>
+            <a href="/">Dashboard</a>
+            <a href="/games">Browse Games</a>
+            <a href="/my_collection">My Collection</a>
+            <a href="/add_game">Add Game</a>
+            <a href="/analytics">Analytics</a>
+            <a href="/logout">Logout</a>
+        </aside>
+
+        <main class="main">
+            <div class="topbar">
+                <h2>My Collection</h2>
+                <p>View and manage the games currently tracked in your account.</p>
+            </div>
+
+            <div class="panel">
+                <h3>Tracked Games</h3>
+                {% if games %}
+                    <table>
+                        <tr>
+                            <th>Title</th>
+                            <th>Hours Played</th>
+                            <th>Achievements Unlocked</th>
+                            <th>Actions</th>
+                        </tr>
+                        {% for game in games %}
+                        <tr>
+                            <td>{{ game.title }}</td>
+                            <td>{{ game.hoursplayed }}</td>
+                            <td>{{ game.achievements_unlocked }}</td>
+                            <td>
+                                <div class="inline-actions">
+                                    <a href="/update_game/{{ game.gameid }}">Edit</a>
+                                    <form action="/delete_game/{{ game.gameid }}" method="POST">
+                                        <button type="submit">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </table>
+                {% else %}
+                    <p>No games are currently in your collection.</p>
+                {% endif %}
+            </div>
+        </main>
+    </div>
+</body>
+</html>

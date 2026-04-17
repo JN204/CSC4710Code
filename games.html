@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Browse Games</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <h1>Game Collection Tracker</h1>
+            <a href="/">Dashboard</a>
+            <a href="/games">Browse Games</a>
+            {% if session.username %}
+                <a href="/my_collection">My Collection</a>
+                <a href="/add_game">Add Game</a>
+                <a href="/analytics">Analytics</a>
+                <a href="/logout">Logout</a>
+            {% else %}
+                <a href="/login">Login</a>
+                <a href="/register">Register</a>
+            {% endif %}
+        </aside>
+
+        <main class="main">
+            <div class="topbar">
+                <h2>Browse Games</h2>
+                <p>Search all of the stored game currently in the database by title and view each game's available platforms.</p>
+            </div>
+
+            <div class="panel">
+                <h3>Search</h3>
+                <form method="GET" action="/games">
+                    <label>Game Title</label>
+                    <input type="text" name="search" value="{{ search }}" placeholder="Search for a game">
+                    <button type="submit">Search</button>
+                </form>
+            </div>
+
+            <div class="panel">
+                <h3>Results</h3>
+                {% if games %}
+                    <table>
+                        <tr>
+                            <th>Game ID</th>
+                            <th>Title</th>
+                            <th>Total Achievements</th>
+                            <th>Genre</th>
+                            <th>Platforms</th>
+                        </tr>
+                        {% for game in games %}
+                        <tr>
+                            <td>{{ game.gameid }}</td>
+                            <td>{{ game.title }}</td>
+                            <td>{{ game.total_achievements }}</td>
+                            <td>{{ game.genrename }}</td>
+                            <td>{{ game.platforms if game.platforms else "Not listed" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </table>
+                {% else %}
+                    <p>No games found.</p>
+                {% endif %}
+            </div>
+        </main>
+    </div>
+</body>
+</html>
